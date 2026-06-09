@@ -33,3 +33,10 @@ INFO:     127.0.0.1:61480 - "POST /api/upload/raw-doj HTTP/1.1" 200 OK
 INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK
 INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK
 INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61671 - "POST /api/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61751 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61753 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61754 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61755 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61671 - "POST /api/calculate HTTP/1.1" 200 OK

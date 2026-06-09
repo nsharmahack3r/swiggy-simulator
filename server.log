@@ -1,0 +1,35 @@
+/Users/nabhyasharma/Documents/code/swiggy-simulators/app.py:345: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [88321]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+✓ Loaded Excel data: data/Week 23 - Joining bonus (1).xlsx
+  - Average callout: 496.6613033
+  - Overall cost: 5528097.775
+  - Hit rates rows: 7
+  - FOD values: 7
+INFO:     127.0.0.1:56675 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56925 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57016 - "GET /api/excel-data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57286 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57286 - "GET /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57286 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57482 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57482 - "GET /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57482 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57484 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57778 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57780 - "POST /api/pods HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57781 - "POST /api/pods HTTP/1.1" 200 OK
+/Users/nabhyasharma/Documents/code/swiggy-simulators/app.py:102: DtypeWarning: Columns (0: POD, 1: Hit or not, 2: Unnamed: 6, 3: Unnamed: 7, 4: Unnamed: 8, 5: Unnamed: 9, 6: Unnamed: 10, 7: Unnamed: 11, 8: Unnamed: 12, 9: Unnamed: 13, 10: Unnamed: 14, 11: Unnamed: 15, 12: Unnamed: 18, 13: Unnamed: 19, 14: Unnamed: 21, 15: Unnamed: 22) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(pd.io.common.BytesIO(content))
+INFO:     127.0.0.1:61480 - "POST /api/upload/raw-doj HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61644 - "POST /api/calculate HTTP/1.1" 200 OK

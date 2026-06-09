@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Simulator - Sheet Calculator</title>
+    <style>
+        :root {
+            --primary: #ff5722;
+            --primary-dark: #e64a19;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --accent: #6366f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--text);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: #4f46e5;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-input);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: rgba(255, 87, 34, 0.05);
+        }
+
+        .upload-zone p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-input);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .hit-rate-table {
+            overflow-x: auto;
+        }
+
+        .hit-rate-table table {
+            min-width: 1000px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(255, 87, 34, 0.2);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Swiggy Simulator</h1>
+            <p>Calculate and visualize sheet data from Eligible Pods and Raw DOJ inputs</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('pods')">Eligible Pods</button>
+            <button class="tab" onclick="showTab('raw-doj')">Raw DOJ Data</button>
+            <button class="tab" onclick="showTab('calculate')">Calculate & Output</button>
+        </div>
+
+        <!-- Eligible Pods Tab -->
+        <div id="pods" class="tab-content active">
+            <div class="card">
+                <h2>Add Pod Entry</h2>
+                <form id="podForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <select id="city" required>
+                                <option value="">Select City</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Gurgaon">Gurgaon</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="podType">Pod Type</label>
+                            <select id="podType" required>
+                                <option value="">Select Type</option>
+                                <option value="Apex P0">Apex P0</option>
+                                <option value="Apex">Apex</option>
+                                <option value="Super Focus">Super Focus</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="criticality">Criticality</label>
+                            <input type="text" id="criticality" placeholder="e.g., Apex P0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="l1">L1 Threshold</label>
+                            <input type="number" id="l1" value="15" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="l2">L2 Threshold</label>
+                            <input type="number" id="l2" value="25" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bonusL1">Bonus L1</label>
+                            <input type="number" id="bonusL1" value="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="bonusL2">Bonus L2</label>
+                            <input type="number" id="bonusL2" value="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="expectedJoinings">Expected Joinings</label>
+                            <input type="number" id="expectedJoinings" value="0" min="0">
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn">Add Pod</button>
+                        <button type="button" class="btn btn-secondary" onclick="loadSamplePods()">Load Sample Data</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Pods List</h2>
+                <div id="podsTable">
+                    <div class="empty-state">
+                        <p>No pods added yet. Add your first pod above.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raw DOJ Data Tab -->
+        <div id="raw-doj" class="tab-content">
+            <div class="card">
+                <h2>Upload Raw DOJ Data</h2>
+                <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to upload CSV or Excel file</p>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx" style="display:none" onchange="handleFileUpload(event)">
+                </div>
+                <div id="uploadStatus" style="margin-top: 1rem;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Or Add Manually</h2>
+                <form id="rawDojForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="doj">DOJ Date</label>
+                            <input type="date" id="doj" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rawCity">City</label>
+                            <select id="rawCity" required>
+                                <option value="">Select City</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Pune">Pune</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pod">Pod ID</label>
+                            <input type="text" id="pod" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lhs">LHS (Login Hours)</label>
+                            <input type="number" id="lhs" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tod">TOD</label>
+                            <input type="number" id="tod" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="surgeAg">Surge AG</label>
+                            <input type="number" id="surgeAg" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="dailyEarnings">Daily Earnings</label>
+                            <input type="number" id="dailyEarnings" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="deId">DE ID</label>
+                            <input type="text" id="deId" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Add Entry</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Raw Data Entries</h2>
+                <div id="rawDataTable">
+                    <div class="empty-state">
+                        <p>No raw data entries yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculate & Output Tab -->
+        <div id="calculate" class="tab-content">
+            <div class="card">
+                <h2>Calculate Output</h2>
+                <div class="btn-group">
+                    <button onclick="calculate()" class="btn btn-success">Calculate Results</button>
+                    <button onclick="exportResults()" class="btn btn-secondary">Export to CSV</button>
+                </div>
+            </div>
+
+            <div id="resultsSection" style="display:none">
+                <div class="stats-grid" id="statsGrid"></div>
+
+                <div class="card hit-rate-table">
+                    <h2>Output Sheet - Main</h2>
+                    <div id="outputTable"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Hit Rates by Day</h2>
+                    <div id="hitRatesTable"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        // State
+        let pods = [];
+        let rawDoj = [];
+        let calculationResults = null;
+
+        // Tab switching
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.borderLeftColor = type === 'success' ? 'var(--success)' : 'var(--warning)';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Pod form
+        document.getElementById('podForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const podData = {
+                city: document.getElementById('city').value,
+                pod_type: document.getElementById('podType').value,
+                criticality: document.getElementById('criticality').value,
+                l1: parseFloat(document.getElementById('l1').value),
+                l2: parseFloat(document.getElementById('l2').value),
+                bonus_l1: parseFloat(document.getElementById('bonusL1').value),
+                bonus_l2: parseFloat(document.getElementById('bonusL2').value),
+                expected_joinings: parseFloat(document.getElementById('expectedJoinings').value),
+                pod_key: `${document.getElementById('city').value}_${document.getElementById('podType').value}`
+            };
+
+            const response = await fetch('/api/pods', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(podData)
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                pods.push(result.pod);
+                renderPods();
+                showToast('Pod added successfully!');
+                e.target.reset();
+            }
+        });
+
+        // Render pods table
+        function renderPods() {
+            const container = document.getElementById('podsTable');
+            
+            if (pods.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No pods added yet.</p></div>';
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>City</th>
+                            <th>Pod Type</th>
+                            <th>Criticality</th>
+                            <th>L1</th>
+                            <th>L2</th>
+                            <th>Bonus L1</th>
+                            <th>Bonus L2</th>
+                            <th>Expected</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${pods.map((p, i) => `
+                            <tr>
+                                <td>${p.city}</td>
+                                <td><span class="badge badge-primary">${p.pod_type}</span></td>
+                                <td>${p.criticality}</td>
+                                <td>${p.l1}</td>
+                                <td>${p.l2}</td>
+                                <td>${p.bonus_l1}</td>
+                                <td>${p.bonus_l2}</td>
+                                <td>${p.expected_joinings}</td>
+                                <td>
+                                    <button onclick="deletePod(${i})" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+        }
+
+        // Delete pod
+        async function deletePod(index) {
+            const podId = pods[index].id;
+            await fetch(`/api/pods/${podId}`, { method: 'DELETE' });
+            pods.splice(index, 1);
+            renderPods();
+            showToast('Pod deleted');
+        }
+
+        // Load sample data
+        function loadSamplePods() {
+            const samples = [
+                { city: 'Bangalore', pod_type: 'Apex P0', criticality: 'Apex P0', l1: 15, l2: 25, bonus_l1: 500, bonus_l2: 500, expected_joinings: 752, pod_key: 'Bangalore_Apex P0' },
+                { city: 'Mumbai', pod_type: 'Apex', criticality: 'Apex', l1: 15, l2: 25, bonus_l1: 500, bonus_l2: 500, expected_joinings: 544, pod_key: 'Mumbai_Apex' },
+                { city: 'Hyderabad', pod_type: 'Super Focus', criticality: 'Super Focus', l1: 15, l2: 25, bonus_l1: 300, bonus_l2: 300, expected_joinings: 0, pod_key: 'Hyderabad_Super Focus' },
+                { city: 'Chennai', pod_type: 'Apex P0', criticality: 'Apex P0', l1: 15, l2: 25, bonus_l1: 500, bonus_l2: 500, expected_joinings: 752, pod_key: 'Chennai_Apex P0' }
+            ];
+
+            samples.forEach(async (pod) => {
+                const response = await fetch('/api/pods', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(pod)
+                });
+                if (response.ok) {
+                    const result = await response.json();
+                    pods.push(result.pod);
+                }
+            });
+
+            setTimeout(() => {
+                renderPods();
+                showToast('Sample data loaded!');
+            }, 500);
+        }
+
+        // File upload
+        async function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const response = await fetch('/api/upload/raw-doj', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                document.getElementById('uploadStatus').innerHTML = `<p style="color: var(--success)">✓ Uploaded ${result.rows} rows successfully</p>`;
+                showToast('File uploaded!');
+            }
+        }
+
+        // Raw DOJ form
+        document.getElementById('rawDojForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const entry = {
+                doj: document.getElementById('doj').value,
+                city: document.getElementById('rawCity').value,
+                pod: document.getElementById('pod').value,
+                lhs: parseFloat(document.getElementById('lhs').value),
+                tod: parseFloat(document.getElementById('tod').value),
+                surge_ag: parseFloat(document.getElementById('surgeAg').value),
+                daily_earnings: parseFloat(document.getElementById('dailyEarnings').value),
+                de_id: document.getElementById('deId').value
+            };
+
+            rawDoj.push(entry);
+            renderRawData();
+            showToast('Entry added!');
+            e.target.reset();
+        });
+
+        // Render raw data
+        function renderRawData() {
+            const container = document.getElementById('rawDataTable');
+            
+            if (rawDoj.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No raw data entries yet.</p></div>';
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DOJ</th>
+                            <th>City</th>
+                            <th>Pod</th>
+                            <th>LHS</th>
+                            <th>TOD</th>
+                            <th>Surge AG</th>
+                            <th>Earnings</th>
+                            <th>DE ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rawDoj.map(r => `
+                            <tr>
+                                <td>${r.doj}</td>
+                                <td>${r.city}</td>
+                                <td>${r.pod}</td>
+                                <td>${r.lhs}</td>
+                                <td>${r.tod}</td>
+                                <td>${r.surge_ag}</td>
+                                <td>${r.daily_earnings}</td>
+                                <td>${r.de_id}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+        }
+
+        // Calculate
+        async function calculate() {
+            const response = await fetch('/api/calculate', { method: 'POST' });
+            
+            if (response.ok) {
+                calculationResults = await response.json();
+                renderResults();
+                showToast('Calculation complete!');
+            } else {
+                const err = await response.json();
+                showToast(err.error || 'Calculation failed. Check your data.', 'warning');
+            }
+        }
+
+        // Render results
+        function renderResults() {
+            if (!calculationResults) return;
+
+            document.getElementById('resultsSection').style.display = 'block';
+
+            // Stats
+            const statsHtml = `
+                <div class="stat-card">
+                    <div class="value">${calculationResults.num_pods}</div>
+                    <div class="label">Total Pods</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">${calculationResults.num_days}</div>
+                    <div class="label">Days Calculated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">₹${calculationResults.total_cost.toFixed(2)}</div>
+                    <div class="label">Total Cost</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value">₹${calculationResults.avg_callout.toFixed(2)}</div>
+                    <div class="label">Avg Callout</div>
+                </div>
+            `;
+            document.getElementById('statsGrid').innerHTML = statsHtml;
+
+            // Main output table
+            let outputHtml = '<table><thead><tr><th>Week</th><th>DOJ</th><th>Day</th><th>FOD</th><th>LHS</th><th>CPFOD</th><th>Cost</th></tr></thead><tbody>';
+            
+            calculationResults.output.forEach(row => {
+                outputHtml += `
+                    <tr>
+                        <td>${row.week}</td>
+                        <td>${row.doj}</td>
+                        <td>${row.day}</td>
+                        <td>${row.fod.toFixed(1)}</td>
+                        <td>${row.lhs.toFixed(2)}</td>
+                        <td>${row.cpfod.toFixed(2)}</td>
+                        <td>₹${row.cost.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            outputHtml += '</tbody></table>';
+            document.getElementById('outputTable').innerHTML = outputHtml;
+
+            // Hit rates
+            let hitHtml = '';
+            calculationResults.output.forEach((row, wi) => {
+                hitHtml += `<h3 style="margin: 1rem 0 0.5rem;">Week ${row.week} - ${row.doj} (${row.day})</h3>`;
+                hitHtml += '<table><thead><tr><th>Day Offset</th>';
+                for (let d = 0; d < Math.min(10, row.hit_rates.length); d++) {
+                    hitHtml += `<th>Day ${d}</th>`;
+                }
+                hitHtml += '</tr></thead><tbody>';
+                
+                hitHtml += `<tr><td>Hit Rate</td>`;
+                row.hit_rates.forEach(rate => {
+                        const badgeClass = rate > 0.15 ? 'badge-success' : rate > 0.09 ? 'badge-warning' : '';
+                        hitHtml += `<td><span class="badge ${badgeClass}">${(rate * 100).toFixed(1)}%</span></td>`;
+                    });
+                hitHtml += '</tr>';
+                hitHtml += '</tbody></table>';
+            });
+            document.getElementById('hitRatesTable').innerHTML = hitHtml;
+        }
+
+        // Export
+        function exportResults() {
+            if (!calculationResults) return;
+
+            let csv = 'Week,DOJ,Day,FOD,LHS,CPFOD,Cost\n';
+            calculationResults.output.forEach(row => {
+                csv += `${row.week},${row.doj},${row.day},${row.fod.toFixed(2)},${row.lhs.toFixed(2)},${row.cpfod.toFixed(2)},${row.cost.toFixed(2)}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'swiggy_simulation_results.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported to CSV!');
+        }
+
+        // Load existing pods on page load
+        window.onload = async () => {
+            const response = await fetch('/api/pods');
+            if (response.ok) {
+                pods = await response.json();
+                renderPods();
+            }
+        };
+    </script>
+</body>
+</html>

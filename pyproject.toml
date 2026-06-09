@@ -1,0 +1,9 @@
+[project]
+name = "swiggy-simulators"
+version = "0.1.0"
+description = "Google Sheets data extraction tools"
+requires-python = ">=3.12"
+dependencies = [
+    "gspread>=6.0.0",
+    "google-auth>=2.0.0",
+]
